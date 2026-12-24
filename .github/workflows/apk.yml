@@ -14,7 +14,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: unzip -o svinarnik-android.zip -d app-src
+      - run: unzip -o - run: unzip -o *.zip -d app-src.zip -d app-src
       - run: gradle -p app-src assembleDebug
       - run: gh release create v${{ github.run_number }} app-src/app/build/outputs/apk/debug/app-debug.apk
         env:
